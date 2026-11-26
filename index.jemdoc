@@ -104,5 +104,7 @@ ACL 2021. \[[https://arxiv.org/abs/2106.01223 pdf]\] \[[https://github.com/yhcc/
 ~~~
 {}{raw}
 <p>Visits by country or region since 26 November 2026.</p>
-<a href="https://info.flagcounter.com/lVUi"><img src="https://s05.flagcounter.com/map/lVUi/size_m/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/" width="600" height="291" style="max-width:100%;height:auto" alt="World map of visitors to this site"><br>View visitor statistics on Flag Counter</a>
+<a href="https://info.flagcounter.com/lVUi"><img id="map-snapshot" src="assets/visitors/flag-map-2026-11-26.png" width="600" height="291" style="max-width:100%;height:auto" alt="Saved visitor map from 26 November 2026"><img id="map-live" hidden src="https://s05.flagcounter.com/map/lVUi/size_m/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/" width="600" height="291" style="max-width:100%;height:auto" alt="World map of visitors to this site"><br>View visitor statistics on Flag Counter</a>
+<p id="map-snapshot-date">Showing the map saved on 26 November 2026.</p>
+<script defer src="visitor-map.js"></script>
 ~~~

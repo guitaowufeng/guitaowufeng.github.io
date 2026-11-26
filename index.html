@@ -363,11 +363,15 @@
             <summary>Visitor map</summary>
             <p>Visits by country or region since <time datetime="2026-11-26">26 November 2026</time>.</p>
             <a href="https://info.flagcounter.com/lVUi">
-                <img src="https://s05.flagcounter.com/map/lVUi/size_m/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/"
+                <img id="map-snapshot" src="assets/visitors/flag-map-2026-11-26.png"
+                     width="600" height="291" alt="Saved visitor map from 26 November 2026">
+                <img id="map-live" hidden src="https://s05.flagcounter.com/map/lVUi/size_m/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/"
                      width="600" height="291" alt="World map showing where visitors to this site come from">
                 View visitor statistics on Flag Counter <span aria-hidden="true">↗</span>
             </a>
+            <p id="map-snapshot-date">Showing the map saved on <time datetime="2026-11-26">26 November 2026</time>.</p>
         </details>
+        <script defer src="visitor-map.js"></script>
         <div class="colophon"><span>© 2026 Tao Gui</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
     </div>
 </footer>
