@@ -171,9 +171,11 @@ footer { padding-block: 34px 18px; border-top: 1px solid var(--line); }
 address, .background { font-size: 14px; font-style: normal; }
 .background, .visitor-map, .colophon { color: var(--muted); }
 .background { margin-top: 23px; }
-.visitor-map { max-width: 320px; margin-top: 8px; font-size: 13px; }
-.visitor-map summary { cursor: pointer; }
-.visitor-map img, .visitor-map iframe { max-width: 100%; }
+.visitor-map { max-width: 600px; margin-top: 16px; font-size: 13px; }
+.visitor-map summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.visitor-map p { margin: 5px 0 8px; }
+.visitor-map a { color: var(--accent); }
+.visitor-map img { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: 6px; }
 .colophon { justify-content: space-between; margin-top: 21px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
 
 @media (min-width: 621px) and (max-width: 900px) {
