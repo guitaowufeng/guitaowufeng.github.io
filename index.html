@@ -1,518 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tao Gui (桂韬)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #fafaf9;
-            --bg2: #f5f5f4;
-            --card: #ffffff;
-            --border: #e7e5e4;
-            --text: #1c1917;
-            --text2: #44403c;
-            --text3: #78716c;
-            --accent: #2563eb;
-            --accent2: #1d4ed8;
-            --tag-agent: #dbeafe;
-            --tag-agent-t: #1e40af;
-            --tag-align: #fce7f3;
-            --tag-align-t: #9d174d;
-            --tag-multi: #d1fae5;
-            --tag-multi-t: #065f46;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0c0a09;
-                --bg2: #1c1917;
-                --card: #1c1917;
-                --border: #292524;
-                --text: #fafaf9;
-                --text2: #d6d3d1;
-                --text3: #a8a29e;
-                --accent: #60a5fa;
-                --accent2: #93c5fd;
-                --tag-agent: rgba(37,99,235,0.15);
-                --tag-agent-t: #93c5fd;
-                --tag-align: rgba(236,72,153,0.15);
-                --tag-align-t: #f9a8d4;
-                --tag-multi: rgba(16,185,129,0.15);
-                --tag-multi-t: #6ee7b7;
-            }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Space Grotesk', system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .wrap {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        /* ---- HERO ---- */
-        header {
-            padding: 80px 0 48px;
-        }
-        .hero-row {
-            display: flex;
-            gap: 36px;
-            align-items: flex-start;
-        }
-        .avatar {
-            flex-shrink: 0;
-            width: 140px;
-        }
-        .avatar img {
-            width: 140px;
-            height: 186px;
-            object-fit: cover;
-            object-position: center 15%;
-            border-radius: 12px;
-            display: block;
-        }
-        .hero-text h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.04em;
-            line-height: 1.2;
-        }
-        .hero-text h1 .cn {
-            font-family: 'Noto Serif SC', serif;
-            font-weight: 600;
-            font-size: 20px;
-            color: var(--text3);
-            margin-left: 6px;
-        }
-        .hero-text .role {
-            color: var(--text3);
-            font-size: 16px;
-            margin-top: 6px;
-            line-height: 1.6;
-        }
-        .hero-text .role a {
-            color: var(--text2);
-            text-decoration-color: var(--border);
-            text-underline-offset: 3px;
-        }
-        .hero-text .role a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-        .hero-text .email {
-            margin-top: 10px;
-            font-size: 15px;
-            color: var(--text3);
-        }
-        .hero-text .email a { color: var(--accent); text-decoration: none; }
-        .links-row {
-            margin-top: 14px;
-            display: flex;
-            gap: 16px;
-        }
-        .links-row a {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text3);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        .links-row a:hover { color: var(--accent); }
-        .links-row a::before { margin-right: 4px; }
-
-        /* ---- ABOUT ---- */
-        .about {
-            padding-bottom: 40px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 40px;
-        }
-        .about p {
-            font-size: 16px;
-            color: var(--text2);
-            line-height: 1.8;
-        }
-        .about p a { color: var(--accent); text-decoration: none; }
-        .about p strong { color: var(--text); font-weight: 600; }
-        .research-tags {
-            display: flex;
-            gap: 8px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-        }
-        .rtag {
-            font-size: 12px;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 100px;
-        }
-        .rtag-a { background: var(--tag-agent); color: var(--tag-agent-t); }
-        .rtag-b { background: var(--tag-align); color: var(--tag-align-t); }
-        .rtag-c { background: var(--tag-multi); color: var(--tag-multi-t); }
-
-        /* ---- SECTION ---- */
-        .sec { margin-bottom: 48px; }
-        .sec-title {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            margin-bottom: 28px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid var(--accent);
-            display: inline-block;
-        }
-
-        /* ---- PAPER ---- */
-        .paper {
-            margin-bottom: 24px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-        }
-        .paper:last-child { border-bottom: none; }
-        .paper-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-        .venue {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            font-weight: 500;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: var(--bg2);
-            color: var(--text3);
-        }
-        .paper-title {
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.4;
-            letter-spacing: -0.01em;
-            margin-bottom: 6px;
-        }
-        .paper-title a {
-            color: var(--text);
-            text-decoration: none;
-        }
-        .paper-title a:hover { color: var(--accent); }
-        .paper-desc {
-            font-size: 15px;
-            color: var(--text3);
-            line-height: 1.7;
-            margin-bottom: 8px;
-        }
-        .paper-note {
-            font-size: 13px;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-        .paper-links {
-            display: flex;
-            gap: 12px;
-        }
-        .paper-links a {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 13px;
-            color: var(--text3);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        .paper-links a:hover { color: var(--accent); }
-        .paper-links a::before { content: '↗ '; }
-
-        /* ---- CONTACT ---- */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .c-item {
-            font-size: 14px;
-            color: var(--text2);
-        }
-        .c-item .c-label {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text3);
-            margin-bottom: 2px;
-        }
-        .c-item a { color: var(--accent); text-decoration: none; }
-
-        .visitors-sec {
-            margin-bottom: 32px;
-        }
-        .visitors-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px 18px;
-        }
-        .visitors-map {
-            display: flex;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .visitors-note {
-            margin-top: 12px;
-            font-size: 12px;
-            color: var(--text3);
-            text-align: center;
-        }
-        footer {
-            padding: 32px 0;
-            font-size: 12px;
-            color: var(--text3);
-            text-align: center;
-            border-top: 1px solid var(--border);
-            margin-top: 24px;
-        }
-
-        @media (max-width: 600px) {
-            header { padding-top: 48px; }
-            .hero-row { flex-direction: column; gap: 20px; }
-            .avatar { width: 110px; }
-            .avatar img { width: 110px; height: 146px; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .visitors-card { padding: 16px 14px; }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tao Gui at Fudan University. Research on agentic models, human–agent collaboration, context learning and exploration, including Atria Dawn, Sage S2.1 Flash, CoworkOS, A5, CL-bench and ExplorationBench.">
+    <title>Tao Gui (桂韬) · Fudan University</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script defer src="previews.js"></script>
 </head>
-<body>
-
-<div class="wrap">
-
-<header>
-    <div class="hero-row">
-        <div class="avatar">
-            <img src="photos/new_bio_web.jpg" alt="Tao Gui">
-        </div>
-        <div class="hero-text">
-            <h1>Tao Gui<span class="cn">桂韬</span></h1>
-            <div class="role">
-                Associate Professor<br>
-                <a href="https://nlp.fudan.edu.cn">NLP Group</a>, <a href="https://www.fudan.edu.cn/en/">Fudan University</a>
-            </div>
-            <div class="email">Email: <a href="mailto:tgui@fudan.edu.cn">tgui@fudan.edu.cn</a></div>
-            <div class="links-row">
-                <a href="https://scholar.google.com.hk/citations?user=BrOLQdwAAAAJ&hl=zh-CN">Google Scholar</a>
-            </div>
-        </div>
-    </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead frame">
+    <a class="signature" href="#top" aria-label="Tao Gui, home">
+        <span class="spark" aria-hidden="true"><i></i></span>
+        <span>Tao Gui</span>
+    </a>
+    <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#papers">Papers</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
-<div class="about">
-    <p>
-        I work at the intersection of <strong>complex reasoning</strong> and <strong>AI agents</strong> for large language models.
-        My group builds systems that can reason, plan, self-evolve, and act in diverse environments — and we study how to align them with human values through reinforcement learning.
-    </p>
-    <p style="margin-top: 10px;">
-        I co-lead the NLP-LI lab at Fudan with <a href="http://qizhang.info/index.html">Qi Zhang</a>, within the group of <a href="https://nlp.fudan.edu.cn/28702/list.htm">Xuanjing Huang</a>. Ph.D. from Fudan (2021), B.S. from NUDT.
-    </p>
-    <div class="research-tags">
-        <span class="rtag rtag-a">LLM Reasoning</span>
-        <span class="rtag rtag-a">AI Agents</span>
-        <span class="rtag rtag-b">RLHF & Alignment</span>
-        <span class="rtag rtag-c">Multimodal LLM</span>
-    </div>
-</div>
-
-<!-- ======== AGENTS ======== -->
-<div class="sec">
-    <div class="sec-title">Agents & Environments</div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2026</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2602.03587">CL-bench: A Benchmark for Context Learning</a></div>
-        <div class="paper-desc">A systematic benchmark evaluating how well LLMs learn from contextual demonstrations, covering diverse task types and context configurations.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2602.03587">paper</a> <a href="https://www.clbench.com/">benchmark</a> <a href="https://hy.tencent.com/research/100025?langVersion=en">blog</a> <a href="https://github.com/Tencent-Hunyuan/CL-bench">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">ICLR 2026</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2509.08755">AgentGym-RL: Training LLM Agents for Long-Horizon Decision Making through Multi-Turn Reinforcement Learning</a></div>
-        <div class="paper-desc">An open-source RL framework for training agents on long-horizon tasks via multi-turn interactions, extending the AgentGym ecosystem with scalable reinforcement learning.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2509.08755">paper</a> <a href="https://github.com/WooooDyy/AgentGym-RL">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2512.13564">Memory in the Age of AI Agents</a></div>
-        <div class="paper-desc">A comprehensive survey on memory for foundation model agents — proposing a unified taxonomy of short-term, long-term, and parametric memory, and charting the path toward persistent, capable agents.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2512.13564">paper</a> <a href="https://zhuanlan.zhihu.com/p/1986744148083091293">blog</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2512.06879">WisPaper: Your AI Scholar Search Engine</a></div>
-        <div class="paper-desc">An AI-powered academic search engine combining intelligent retrieval, paper understanding, and multi-document synthesis to help researchers navigate the literature.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2512.06879">paper</a> <a href="https://www.wispaper.ai/en">platform</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2512.04987">Nex-N1: Agentic Models Trained via a Unified Ecosystem for Large-Scale Environment Construction</a></div>
-        <div class="paper-desc">A unified ecosystem for constructing large-scale training environments, enabling systematic agent capability building through scalable environment generation and curriculum design.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2512.04987">paper</a> <a href="https://github.com/nex-agi/Nex-N1">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2601.01576">OpenNovelty: An LLM-powered Agentic System for Verifiable Scholarly Novelty Assessment</a></div>
-        <div class="paper-desc">Automatically assesses the novelty of scientific submissions via retrieval-augmented verification, producing traceable, evidence-backed judgments for peer review.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.01576">paper</a> <a href="https://github.com/january-blue/OpenNovelty">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">ACL 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2406.04151">AgentGYM: Evolving Large Language Model-based Agents across Diverse Environments</a></div>
-        <div class="paper-desc">A framework for training generally-capable agents across 14 environments and 89 tasks. Agents autonomously explore and evolve without step-by-step supervision, achieving 82.4% average success rate.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2406.04151">paper</a> <a href="https://github.com/WooooDyy/AgentGym">code</a> <a href="https://agentgym.github.io/">project</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2023</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2309.07864">The Rise and Potential of Large Language Model Based Agents: A Survey</a></div>
-        <div class="paper-desc">One of the earliest and most comprehensive surveys on LLM-based agents — covering perception, reasoning, planning, and action — widely cited as a foundational reference in the agent research community.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2309.07864">paper</a> <a href="https://github.com/WooooDyy/LLM-Agent-Paper-List">paper list</a></div>
-    </div>
-</div>
-
-<!-- ======== ALIGNMENT ======== -->
-<div class="sec">
-    <div class="sec-title">Alignment & Reinforcement Learning</div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2507.05197">Pre-Trained Policy Discriminators are General Reward Models</a></div>
-        <div class="paper-desc">Reveals that models trained to distinguish reference from target policies can serve as general-purpose reward models — a new paradigm for scalable RLHF without explicit reward annotation.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2507.05197">paper</a> <a href="https://github.com/InternLM/POLAR">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2510.18927">BAPO: Stabilizing Off-Policy Reinforcement Learning for LLMs via Balanced Policy Optimization with Adaptive Clipping</a></div>
-        <div class="paper-desc">Balances positive and negative token contributions with adaptive clipping bounds to stabilize off-policy RL training for language models, maintaining entropy while improving learning efficiency.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2510.18927">paper</a> <a href="https://github.com/WooooDyy/BAPO">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2024</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2312.09979">LoRAMoE: Alleviate World Knowledge Forgetting in Large Language Models via MoE-Style Plugin</a></div>
-        <div class="paper-desc">A mixture-of-experts framework using multiple LoRA adapters with a learned router to preserve world knowledge during instruction tuning — keeping broad capabilities while gaining task-specific skills.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2312.09979">paper</a> <a href="https://github.com/Ablustrund/LoRAMoE">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2024</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2401.06080">Secrets of RLHF in Large Language Models Part II: Reward Modeling</a></div>
-        <div class="paper-desc">Tackles two fundamental problems in reward modeling: handling noisy human preference data and improving training robustness. Proposes methods to detect and correct label noise in preference annotations.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2401.06080">paper</a> <a href="https://github.com/OpenLMLab/MOSS-RLHF">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2023</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2307.04964">Secrets of RLHF in Large Language Models Part I: PPO</a></div>
-        <div class="paper-desc">A pioneering empirical study of PPO instability in RLHF. Introduces PPO-max with token-level KL penalty for consistent alignment training. Open-sourced as MOSS-RLHF.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2307.04964">paper</a> <a href="https://github.com/OpenLMLab/MOSS-RLHF">code</a></div>
-    </div>
-</div>
-
-<!-- ======== MULTIMODAL ======== -->
-<div class="sec">
-    <div class="sec-title">Multimodal & Systems</div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2026</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2601.12799">FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions</a></div>
-        <div class="paper-desc">Enables humanoid robots to execute complex whole-body movements from natural language commands, bridging language understanding and motor control.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.12799">paper</a> <a href="https://github.com/OpenMOSS/FRoM-W1">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">AAAI 2026</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2601.11464">MHA2MLA-VLM: Enabling DeepSeek's Multi-Head Latent Attention in Any Transformer-Based LLMs</a></div>
-        <div class="paper-desc">Converts standard multi-head attention into DeepSeek's economical multi-head latent attention for any transformer, dramatically reducing KV-cache and inference cost without retraining.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.11464">paper</a> <a href="https://github.com/JT-Ushio/MHA2MLA">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2025</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2601.03973">Muse: Towards Reproducible Long-Form Song Generation with Fine-Grained Style Control</a></div>
-        <div class="paper-desc">A reproducible framework for generating full-length songs with fine-grained control over style, structure, and instrumentation — supporting long-form coherent music creation.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.03973">paper</a> <a href="https://github.com/yuhui1038/Muse">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">Preprint 2024</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/abs/2410.23074">Multi-Programming Language Sandbox for LLMs</a></div>
-        <div class="paper-desc">An out-of-the-box multi-language sandbox providing unified feedback from compilers and static analysis tools, enabling LLMs to write, execute, and debug code across languages.</div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2410.23074">paper</a> <a href="https://github.com/Ablustrund/MPLSandbox">code</a></div>
-    </div>
-
-    <div class="paper">
-        <div class="paper-meta"><span class="venue">ACL 2021</span></div>
-        <div class="paper-title"><a href="https://arxiv.org/pdf/2103.11441.pdf">TextFlint: Unified Multilingual Robustness Evaluation Toolkit for NLP</a></div>
-        <div class="paper-desc">A comprehensive toolkit for evaluating model robustness through automated transformations, adversarial attacks, and subpopulation analysis across 13 NLP tasks and multiple languages.</div>
-        <div class="paper-links"><a href="https://arxiv.org/pdf/2103.11441.pdf">paper</a> <a href="https://www.textflint.io/textflint">platform</a> <a href="https://github.com/textflint/textflint">code</a></div>
-    </div>
-</div>
-
-<p style="text-align: center; margin-bottom: 48px;">
-    <a href="https://scholar.google.com.hk/citations?user=BrOLQdwAAAAJ&hl=zh-CN" style="color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;">
-        Full publication list on Google Scholar →
-    </a>
-</p>
-
-<!-- ======== CONTACT ======== -->
-<div class="sec">
-    <div class="sec-title">Contact</div>
-    <div class="contact-grid">
-        <div class="c-item">
-            <div class="c-label">Email</div>
-            <a href="mailto:tgui@fudan.edu.cn">tgui@fudan.edu.cn</a>
+<main id="main">
+    <section class="profile frame" aria-labelledby="profile-name">
+        <figure class="portrait">
+            <img src="photos/new_bio_web.jpg" width="533" height="800" alt="Tao Gui">
+        </figure>
+        <div class="profile-copy">
+            <h1 id="profile-name">Tao Gui <span lang="zh-Hans">桂韬</span></h1>
+            <p class="position">Associate Professor <span aria-hidden="true">·</span> <a href="https://www.fudan.edu.cn/en/">Fudan University</a></p>
+            <p class="intro">I study how language models reason, learn from context, and work with people. I co-lead the NLP-LI lab with <a href="http://qizhang.info/index.html">Qi Zhang</a> in <a href="https://nlp.fudan.edu.cn/28702/list.htm">Xuanjing Huang</a>’s group at <a href="https://nlp.fudan.edu.cn">Fudan NLP</a>.</p>
+            <ul class="interests" aria-label="Research interests">
+                <li>LLM reasoning</li>
+                <li>AI agents</li>
+                <li>Reinforcement learning</li>
+            </ul>
+            <div class="profile-links">
+                <a class="scholar" href="https://scholar.google.com.hk/citations?user=BrOLQdwAAAAJ&amp;hl=zh-CN">Google Scholar <span aria-hidden="true">↗</span></a>
+                <a class="email" href="mailto:tgui@fudan.edu.cn">tgui@fudan.edu.cn</a>
+            </div>
         </div>
-        <div class="c-item">
-            <div class="c-label">Office</div>
-            Room 242, Environmental Science Bldg<br>220 Handan Rd, Shanghai
-        </div>
-        <div class="c-item">
-            <div class="c-label">Lab</div>
-            Room A3011, Intersection Bldg No.2<br>2005 Songhu Rd, Shanghai
-        </div>
-        <div class="c-item">
-            <div class="c-label">Links</div>
-            <a href="https://scholar.google.com.hk/citations?user=BrOLQdwAAAAJ&hl=zh-CN">Scholar</a>
-        </div>
-    </div>
-</div>
+    </section>
 
-<div class="sec visitors-sec">
-    <div class="visitors-card">
-        <div class="visitors-map">
-            <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=280&t=n&d=p1tpW45OXSpLmu8rgR26NcVL13amxMQ4bBj_P1HCqmQ'></script>
+    <section class="projects frame" id="projects" aria-labelledby="projects-heading">
+        <div class="section-head">
+            <h2 id="projects-heading">Models &amp; agents</h2>
+            <button id="autoplay" class="autoplay" type="button" role="switch" aria-checked="false" hidden>
+                <span class="switch-track" aria-hidden="true"></span>Autoplay previews
+            </button>
         </div>
-        <div class="visitors-note">Visitor heatmap powered by ClustrMaps.</div>
-    </div>
-</div>
+        <div class="project-grid">
+            <article class="project atria" aria-labelledby="atria-name">
+                <div class="project-head">
+                    <h3 id="atria-name">Atria Dawn</h3>
+                    <span class="kind">Agentic model</span>
+                </div>
+                <figure class="demo">
+                    <video controls muted playsinline loop preload="none" width="960" height="540"
+                           poster="assets/demos/atria.webp" src="assets/demos/atria.mp4"
+                           aria-label="Atria Dawn demo: From code to playable software" aria-describedby="atria-summary">
+                        <a href="https://atria-asi.ai/#cases">Watch the Atria Dawn demo</a>
+                    </video>
+                    <figcaption>From code to playable software</figcaption>
+                </figure>
+                <p class="project-summary" id="atria-summary">Atria turns prompts into software you can use. These clips show zhangnaike’s arcade game and dashboard, then Luo Lie’s 3D flight over Hong Kong.</p>
+                <div class="resources">
+                    <a href="https://atria-asi.ai/">Project page<span aria-hidden="true">↗</span></a>
+                    <a href="https://arxiv.org/abs/2609.15818">Paper<span aria-hidden="true">↗</span></a>
+                    <a href="https://atria-asi.ai/#cases">Demos<span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+            <article class="project sage" aria-labelledby="sage-name">
+                <div class="project-head">
+                    <h3 id="sage-name">Sage S2.1 Flash</h3>
+                    <span class="kind">Scientific multimodal model</span>
+                </div>
+                <figure class="demo">
+                    <video controls muted playsinline loop preload="none" width="960" height="540"
+                           poster="assets/demos/sage.webp" src="assets/demos/sage.mp4"
+                           aria-label="Sage S2.1 Flash demo: Mapping Poyang Lake’s changing shoreline" aria-describedby="sage-summary">
+                        <a href="https://internlm.github.io/Sage-S2.1-Flash/#cases">Watch the Sage S2.1 Flash demo</a>
+                    </video>
+                    <figcaption>Mapping Poyang Lake’s changing shoreline</figcaption>
+                </figure>
+                <p class="project-summary" id="sage-summary">Sage opens two Sentinel-2 images in QGIS, inspects the shoreline, and exports a map showing where the lake’s surface area changed.</p>
+                <div class="resources">
+                    <a href="https://internlm.github.io/Sage-S2.1-Flash/">Project page<span aria-hidden="true">↗</span></a>
+                    <a href="https://arxiv.org/abs/2611.21072">Paper<span aria-hidden="true">↗</span></a>
+                    <a href="https://internlm.github.io/Sage-S2.1-Flash/cases/sage/satellite.mp4">Full demo<span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+            <article class="project cowork" aria-labelledby="cowork-name">
+                <div class="project-head">
+                    <h3 id="cowork-name">CoworkOS</h3>
+                    <span class="kind">Multi-agent harness</span>
+                </div>
+                <figure class="demo">
+                    <video controls muted playsinline loop preload="none" width="960" height="540"
+                           poster="assets/demos/cowork.webp" src="assets/demos/cowork.mp4"
+                           aria-label="CoworkOS demo: Building a city scene in Blender" aria-describedby="cowork-summary">
+                        <a href="https://coworkos-ai.github.io/showcase.html">Watch the CoworkOS demo</a>
+                    </video>
+                    <figcaption>Building a city scene in Blender</figcaption>
+                </figure>
+                <p class="project-summary" id="cowork-summary">The team’s walkthrough reenacts how CoworkOS divides a city-building brief among agents for architecture, materials, and lighting, then shows the finished scene in Blender.</p>
+                <div class="resources">
+                    <a href="https://coworkos-ai.github.io/">Project page<span aria-hidden="true">↗</span></a>
+                    <a href="https://arxiv.org/abs/2611.03178">Paper<span aria-hidden="true">↗</span></a>
+                    <a href="https://coworkos-ai.github.io/#selected">Full demo<span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+            <article class="project a5" aria-labelledby="a5-name">
+                <div class="project-head">
+                    <h3 id="a5-name">A5 Harness</h3>
+                    <span class="kind">Personal agent harness</span>
+                </div>
+                <figure class="demo">
+                    <video controls muted playsinline loop preload="none" width="960" height="540"
+                           poster="assets/demos/a5.webp" src="assets/demos/a5.mp4"
+                           aria-label="A5 Harness demo: Revising a launch plan when the brief changes" aria-describedby="a5-summary">
+                        <a href="https://huggingface.co/blog/KYLN24/introducing-a5#0x01-what-a5-can-do">Watch the A5 Harness demo</a>
+                    </video>
+                    <figcaption>Revising a launch plan when the brief changes</figcaption>
+                </figure>
+                <p class="project-summary" id="a5-summary">A project shifts from a solo launch to a team rollout. A5 picks up the change and updates the plan to cover member access and shared document maintenance.</p>
+                <div class="resources">
+                    <a href="https://huggingface.co/blog/KYLN24/introducing-a5">Project page<span aria-hidden="true">↗</span></a>
+                    <a href="https://huggingface.co/blog/KYLN24/introducing-a5#0x03-inside-a5s-architecture-supporting-lifelong-context-and-proactivity">Technical overview<span aria-hidden="true">↗</span></a>
+                    <a href="https://huggingface.co/blog/KYLN24/introducing-a5#project-launches-keeping-up-with-requirements-and-proposing-adjustments">Full demo<span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
 
-<footer>
-    <span>&copy; 2026 Tao Gui · Fudan University</span>
-    <br>
-    <span style="font-size: 11px; color: var(--text-muted, #a8a29e); margin-top: 6px; display: inline-block;">crafted with a little help from Claude ✨</span>
+    <section class="bench-band" id="benchmarks" aria-labelledby="bench-heading">
+        <div class="frame">
+            <p class="kicker"><span class="focus-dot" aria-hidden="true"></span>Benchmark spotlight</p>
+            <div class="bench-heading">
+                <h2 id="bench-heading">Learning from context and exploration</h2>
+                <p>In the CL-bench series, models learn from material we give them. In ExplorationBench, they choose which experiments to run and learn from the results.</p>
+            </div>
+            <div class="bench-grid">
+                <article id="cl-bench">
+                    <p class="kicker">Professional settings <span>/</span> February 2026</p>
+                    <h3>CL-bench</h3>
+                    <p>Across 1,899 tasks, models must learn rules, procedures, or domain knowledge from supplied material. One task asks a model to write a program in a language it has just been taught.</p>
+                    <div class="resources">
+                        <a href="https://arxiv.org/abs/2602.03587">Paper</a>
+                        <a href="https://www.clbench.com/">Project</a>
+                        <a href="https://huggingface.co/datasets/tencent/CL-bench">Dataset</a>
+                        <a href="https://github.com/Tencent-Hunyuan/CL-bench">Code</a>
+                        <a href="https://hy.tencent.com/research/100025?langVersion=en">Blog</a>
+                    </div>
+                </article>
+                <article>
+                    <p class="kicker">Everyday life <span>/</span> April 2026</p>
+                    <h3>CL-bench Life</h3>
+                    <p>In 405 tasks, the evidence comes from group chats, scattered notes, and activity logs. A model might need months of messages to work out which dinner plan a group finally agreed on.</p>
+                    <div class="resources">
+                        <a href="https://arxiv.org/abs/2604.27043">Paper</a>
+                        <a href="https://www.clbench.com/">Project</a>
+                        <a href="https://huggingface.co/datasets/tencent/CL-bench-Life">Dataset</a>
+                        <a href="https://github.com/Tencent-Hunyuan/CL-bench">Code</a>
+                    </div>
+                </article>
+                <article id="explorationbench">
+                    <p class="kicker">Interactive exploration <span>/</span> September 2026</p>
+                    <h3>ExplorationBench</h3>
+                    <p>AlienCode and AlienLogic each come with a faulty manual. A model can test the rules for itself, then use what it discovers to solve 70 unseen tasks in each world.</p>
+                    <div class="resources">
+                        <a href="https://arxiv.org/pdf/2609.30199">Paper</a>
+                        <a href="https://www.explorationbench.com/">Project</a>
+                        <a href="https://github.com/Tencent-Hunyuan/ExplorationBench">Code</a>
+                        <a href="https://www.explorationbench.com/blog/">Blog</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="publications frame" id="papers" aria-labelledby="papers-heading">
+        <div class="section-head">
+            <h2 id="papers-heading">Selected papers</h2>
+            <a class="text-link" href="https://scholar.google.com.hk/citations?user=BrOLQdwAAAAJ&amp;hl=zh-CN">Full list on Google Scholar <span aria-hidden="true">↗</span></a>
+        </div>
+            <details class="paper-group" open>
+                <summary><h3>Agents &amp; Environments</h3><span class="paper-count">7 papers</span></summary>
+                <ul class="papers">
+                    <li>
+                        <span class="venue">ICLR 2026</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2509.08755">AgentGym-RL: Training LLM Agents for Long-Horizon Decision Making through Multi-Turn Reinforcement Learning</a></h4>
+                            <p>An open-source RL framework for training agents on long-horizon tasks via multi-turn interactions, extending the AgentGym ecosystem with scalable reinforcement learning.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2509.08755">Paper</a> <a href="https://github.com/WooooDyy/AgentGym-RL">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2512.13564">Memory in the Age of AI Agents</a></h4>
+                            <p>A comprehensive survey on memory for foundation model agents — proposing a unified taxonomy of short-term, long-term, and parametric memory, and charting the path toward persistent, capable agents.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2512.13564">Paper</a> <a href="https://zhuanlan.zhihu.com/p/1986744148083091293">Blog</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2512.06879">WisPaper: Your AI Scholar Search Engine</a></h4>
+                            <p>An AI-powered academic search engine combining intelligent retrieval, paper understanding, and multi-document synthesis to help researchers navigate the literature.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2512.06879">Paper</a> <a href="https://www.wispaper.ai/en">Platform</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2512.04987">Nex-N1: Agentic Models Trained via a Unified Ecosystem for Large-Scale Environment Construction</a></h4>
+                            <p>A unified ecosystem for constructing large-scale training environments, enabling systematic agent capability building through scalable environment generation and curriculum design.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2512.04987">Paper</a> <a href="https://github.com/nex-agi/Nex-N1">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2601.01576">OpenNovelty: An LLM-powered Agentic System for Verifiable Scholarly Novelty Assessment</a></h4>
+                            <p>Automatically assesses the novelty of scientific submissions via retrieval-augmented verification, producing traceable, evidence-backed judgments for peer review.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2601.01576">Paper</a> <a href="https://github.com/january-blue/OpenNovelty">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">ACL 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2406.04151">AgentGYM: Evolving Large Language Model-based Agents across Diverse Environments</a></h4>
+                            <p>A framework for training generally-capable agents across 14 environments and 89 tasks. Agents autonomously explore and evolve without step-by-step supervision, achieving 82.4% average success rate.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2406.04151">Paper</a> <a href="https://github.com/WooooDyy/AgentGym">Code</a> <a href="https://agentgym.github.io/">Project</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2023</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2309.07864">The Rise and Potential of Large Language Model Based Agents: A Survey</a></h4>
+                            <p>One of the earliest and most comprehensive surveys on LLM-based agents — covering perception, reasoning, planning, and action — widely cited as a foundational reference in the agent research community.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2309.07864">Paper</a> <a href="https://github.com/WooooDyy/LLM-Agent-Paper-List">Paper list</a></div>
+                        </div>
+                    </li>
+                </ul>
+            </details>
+            <details class="paper-group">
+                <summary><h3>Alignment &amp; Reinforcement Learning</h3><span class="paper-count">5 papers</span></summary>
+                <ul class="papers">
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2507.05197">Pre-Trained Policy Discriminators are General Reward Models</a></h4>
+                            <p>Reveals that models trained to distinguish reference from target policies can serve as general-purpose reward models — a new paradigm for scalable RLHF without explicit reward annotation.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2507.05197">Paper</a> <a href="https://github.com/InternLM/POLAR">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2510.18927">BAPO: Stabilizing Off-Policy Reinforcement Learning for LLMs via Balanced Policy Optimization with Adaptive Clipping</a></h4>
+                            <p>Balances positive and negative token contributions with adaptive clipping bounds to stabilize off-policy RL training for language models, maintaining entropy while improving learning efficiency.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2510.18927">Paper</a> <a href="https://github.com/WooooDyy/BAPO">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2024</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2312.09979">LoRAMoE: Alleviate World Knowledge Forgetting in Large Language Models via MoE-Style Plugin</a></h4>
+                            <p>A mixture-of-experts framework using multiple LoRA adapters with a learned router to preserve world knowledge during instruction tuning — keeping broad capabilities while gaining task-specific skills.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2312.09979">Paper</a> <a href="https://github.com/Ablustrund/LoRAMoE">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2024</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2401.06080">Secrets of RLHF in Large Language Models Part II: Reward Modeling</a></h4>
+                            <p>Tackles two fundamental problems in reward modeling: handling noisy human preference data and improving training robustness. Proposes methods to detect and correct label noise in preference annotations.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2401.06080">Paper</a> <a href="https://github.com/OpenLMLab/MOSS-RLHF">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2023</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2307.04964">Secrets of RLHF in Large Language Models Part I: PPO</a></h4>
+                            <p>A pioneering empirical study of PPO instability in RLHF. Introduces PPO-max with token-level KL penalty for consistent alignment training. Open-sourced as MOSS-RLHF.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2307.04964">Paper</a> <a href="https://github.com/OpenLMLab/MOSS-RLHF">Code</a></div>
+                        </div>
+                    </li>
+                </ul>
+            </details>
+            <details class="paper-group">
+                <summary><h3>Multimodal &amp; Systems</h3><span class="paper-count">5 papers</span></summary>
+                <ul class="papers">
+                    <li>
+                        <span class="venue">Preprint 2026</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2601.12799">FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions</a></h4>
+                            <p>Enables humanoid robots to execute complex whole-body movements from natural language commands, bridging language understanding and motor control.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2601.12799">Paper</a> <a href="https://github.com/OpenMOSS/FRoM-W1">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">AAAI 2026</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2601.11464">MHA2MLA-VLM: Enabling DeepSeek&#x27;s Multi-Head Latent Attention in Any Transformer-Based LLMs</a></h4>
+                            <p>Converts standard multi-head attention into DeepSeek&#x27;s economical multi-head latent attention for any transformer, dramatically reducing KV-cache and inference cost without retraining.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2601.11464">Paper</a> <a href="https://github.com/JT-Ushio/MHA2MLA">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2025</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2601.03973">Muse: Towards Reproducible Long-Form Song Generation with Fine-Grained Style Control</a></h4>
+                            <p>A reproducible framework for generating full-length songs with fine-grained control over style, structure, and instrumentation — supporting long-form coherent music creation.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2601.03973">Paper</a> <a href="https://github.com/yuhui1038/Muse">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">Preprint 2024</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/abs/2410.23074">Multi-Programming Language Sandbox for LLMs</a></h4>
+                            <p>An out-of-the-box multi-language sandbox providing unified feedback from compilers and static analysis tools, enabling LLMs to write, execute, and debug code across languages.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/abs/2410.23074">Paper</a> <a href="https://github.com/Ablustrund/MPLSandbox">Code</a></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="venue">ACL 2021</span>
+                        <div>
+                            <h4><a href="https://arxiv.org/pdf/2103.11441.pdf">TextFlint: Unified Multilingual Robustness Evaluation Toolkit for NLP</a></h4>
+                            <p>A comprehensive toolkit for evaluating model robustness through automated transformations, adversarial attacks, and subpopulation analysis across 13 NLP tasks and multiple languages.</p>
+                            <div class="paper-links"><a href="https://arxiv.org/pdf/2103.11441.pdf">Paper</a> <a href="https://aclanthology.org/2021.acl-demo.41/">ACL demo paper</a> <a href="https://github.com/textflint/textflint">Code</a></div>
+                        </div>
+                    </li>
+                </ul>
+            </details>
+    </section>
+</main>
+
+<footer id="contact">
+    <div class="frame">
+        <div class="section-head"><h2>Contact</h2></div>
+        <div class="contact-grid">
+            <div>
+                <h3>Email</h3>
+                <a class="text-link" href="mailto:tgui@fudan.edu.cn">tgui@fudan.edu.cn</a>
+            </div>
+            <div>
+                <h3>Office</h3>
+                <address>Room 242, Environmental Science Building<br>220 Handan Road, Shanghai</address>
+            </div>
+            <div>
+                <h3>Lab</h3>
+                <address>Room A3011, Intersection Building No. 2<br>2005 Songhu Road, Shanghai</address>
+            </div>
+        </div>
+        <p class="background">Ph.D., Fudan University (2021) · B.S., National University of Defense Technology</p>
+        <details class="visitor-map">
+            <summary>Visitor map</summary>
+            <div><script async id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?cl=ffffff&amp;w=280&amp;t=n&amp;d=p1tpW45OXSpLmu8rgR26NcVL13amxMQ4bBj_P1HCqmQ"></script></div>
+        </details>
+        <div class="colophon"><span>© 2026 Tao Gui</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    </div>
 </footer>
-
-</div>
 </body>
 </html>
